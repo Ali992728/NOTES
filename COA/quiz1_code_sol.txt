@@ -1,0 +1,101 @@
+a ->
+
+CMP AX, 0
+JGE END_IF
+
+MOV BX, -1
+
+END_IF:
+
+
+
+b ->
+
+CMP AL, 0
+JGE ELSE_1
+
+MOV AH, 0FFH
+JMP END_IF
+
+ELSE_1:
+    MOV AH, 0
+
+END_IF:
+
+
+
+c ->
+
+
+CMP DL, 'A'
+JB END_IF
+
+CMP DL, 'Z'
+JA END_IF
+
+MOV AH, 2
+INT 21H
+
+END_IF:
+
+
+
+
+d- >
+
+
+CMP AX, BX
+JGE END_IF1
+
+CMP BX, CX
+JGE ELSE_1
+
+MOV AX, 0
+JMP END_IF2
+
+ELSE_1:
+    MOV BX, 0
+
+END_IF2:
+END_IF1:
+
+
+
+e ->
+
+CMP AX, BX
+JL THEN_1
+
+CMP BX, CX
+JL THEN_1
+
+MOV DX, 1
+JMP END_IF
+
+THEN_1:
+    MOV DX, 0
+
+END_IF:
+
+
+
+f ->
+
+CMP AX, BX
+JGE ELSE_1
+
+MOV AX, 0
+JMP END_IF1
+
+ELSE_1:
+    CMP BX, CX
+    JGE ELSE_2
+
+    MOV BX, 0
+    JMP END_IF2
+
+ELSE_2:
+    MOV CX, 0
+
+END_IF2:
+END_IF1:
